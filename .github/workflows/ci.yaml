@@ -16,7 +16,7 @@ permissions:
 jobs:
   prepare:
     name: 'Prepare workflow'
-    uses: eliashaeussler/gha/.github/workflows/preparation.yaml@d0c78d2dd7f2d10ec208b4de6a1bab02cd89ab43 # 1.1.26
+    uses: eliashaeussler/gha/.github/workflows/preparation.yaml@05956a0464edfb8656f6a1b51571376160b52c4d # 1.1.35
 
   repo-checks:
     name: 'Checks'
@@ -28,7 +28,7 @@ jobs:
       contents: read
       security-events: write
 
-    uses: eliashaeussler/gha/.github/workflows/checks.yaml@d0c78d2dd7f2d10ec208b4de6a1bab02cd89ab43 # 1.1.26
+    uses: eliashaeussler/gha/.github/workflows/checks.yaml@05956a0464edfb8656f6a1b51571376160b52c4d # 1.1.35
 
   tests:
     name: 'Tests (${{ matrix.os }})'
@@ -47,13 +47,13 @@ jobs:
 
     steps:
       - name: 'Checkout'
-        uses: eliashaeussler/gha/.github/actions/checkout@d0c78d2dd7f2d10ec208b4de6a1bab02cd89ab43 # 1.1.26
+        uses: eliashaeussler/gha/.github/actions/checkout@05956a0464edfb8656f6a1b51571376160b52c4d # 1.1.35
         with:
           allowed-endpoints: |
             cache-warmup.dev:443
 
       - name: 'Set up stable environment'
-        uses: eliashaeussler/gha/.github/actions/setup-php@d0c78d2dd7f2d10ec208b4de6a1bab02cd89ab43 # 1.1.26
+        uses: eliashaeussler/gha/.github/actions/setup-php@05956a0464edfb8656f6a1b51571376160b52c4d # 1.1.35
 
       - name: 'Test: Sitemaps'
         id: sitemaps
@@ -140,7 +140,7 @@ jobs:
           limit: 10
 
       - name: 'Set up legacy environment'
-        uses: eliashaeussler/gha/.github/actions/setup-php@d0c78d2dd7f2d10ec208b4de6a1bab02cd89ab43 # 1.1.26
+        uses: eliashaeussler/gha/.github/actions/setup-php@05956a0464edfb8656f6a1b51571376160b52c4d # 1.1.35
         with:
           php-version: 8.1 # renovate-ignore
 
